@@ -1,90 +1,184 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ひだまりパン</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="page">
   <header class="site-header">
-    <img class="site-header__logo" src="img/logo.svg" alt="ベーカリー こむぎ">
-    <nav>
-      <ul class="site-header__nav">
-        <li><a class="site-header__link" href="#products">商品</a></li>
-        <li><a class="site-header__link" href="#news">お知らせ</a></li>
-        <li><a class="site-header__link" href="#access">アクセス</a></li>
-        <li><a class="site-header__link" href="#contact">お問い合わせ</a></li>
-      </ul>
-    </nav>
+    <div class="site-header__inner container">
+      <a href="index.html" class="site-header__brand">ひだまりパン</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="site-nav__link site-nav__link--current">Top</a>
+        <a href="#card-heading" class="site-nav__link">Card heading</a>
+        <a href="about.html" class="site-nav__link">About</a>
+        <a href="#form-heading" class="site-nav__cta">Booking etc.</a>
+      </nav>
+    </div>
   </header>
 
-  <div class="hero">
-    <h1 class="hero__title">毎朝6時、焼きたてをどうぞ。</h1>
-    <p class="hero__text">町の小さなパン屋です。北海道の小麦と、天然酵母でつくっています。</p>
-    <a class="hero__button" href="#products">商品を見る</a>
-  </div>
-
-  <section class="news" id="news">
-    <h2 class="section-title">お知らせ</h2>
-    <ul class="newsList">
-      <li class="newsList-item"><span class="date">2026.11.01</span><span class="text">冬季限定「りんごのデニッシュ」をはじめました。</span></li>
-      <li class="newsList-item"><span class="date">2026.10.20</span><span class="text">11月3日（祝）は、通常どおり営業します。</span></li>
-      <li class="newsList-item"><span class="date">2026.10.05</span><span class="text">ポイントカードのデザインが新しくなりました。</span></li>
-    </ul>
-  </section>
-
-  <section class="products" id="products">
-    <h2 class="section-title">人気の商品</h2>
-    <div class="products__list">
-      <div class="product-card">
-        <img class="product-card__image" src="img/bread.svg">
-        <h3 class="product-card__name">しっとり食パン</h3>
-        <p class="product-card__price">¥380</p>
-        <a class="product-card__button" href="#contact">予約する</a>
+  <main class="page__main">
+    <!-- Hero: 2 columns, text left (left-aligned), colour box right -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner container">
+        <div class="hero__content">
+          <h1 id="hero-title" class="hero__title">Catchphrase</h1>
+          <p class="hero__text">Text Text Text Text Text</p>
+          <a href="#form-heading" class="button">Button</a>
+        </div>
+        <div class="hero__box" aria-hidden="true"></div>
       </div>
-      <div class="product-card">
-        <img class="product-card__image" src="img/bread.svg">
-        <h3 class="product-card__name">くるみのカンパーニュ</h3>
-        <p class="product-card__price">¥520</p>
-        <a class="product-card__button" href="#contact">予約する</a>
-      </div>
-      <div class="product-card">
-        <img class="product-card__image" src="img/bread.svg">
-        <h3 class="product-card__name">塩バターロール</h3>
-        <p class="product-card__price">¥160</p>
-        <a class="product-card__button" href="#contact">予約する</a>
-      </div>
-    </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="access" id="access">
-    <h2 class="section-title">アクセス</h2>
-    <table class="access__table">
-      <tr><th>住所</th><td>東京都こむぎ市みどり町1-2-3</td></tr>
-      <tr><th>営業時間</th><td>\7:30〜18:00</td></tr>
-      <tr><th>定休日</th><td>月曜日</td></tr>
-    </table>
-  </section>
+    <!-- Card heading: 3 columns, wraps when narrow, badge on クロワッサン per latest email -->
+    <section id="card-heading" class="section" aria-labelledby="card-heading-title">
+      <div class="section__inner container">
+        <h2 id="card-heading-title" class="section__title">Card heading</h2>
+        <div class="card-grid">
+          <article class="bread-card">
+            <h3 class="bread-card__title">塩バターロール</h3>
+            <p class="bread-card__meta">Name, text, price</p>
+            <p class="bread-card__price">¥180</p>
+          </article>
 
-  <section class="contact" id="contact">
-    <h2 class="section-title">お問合せ</h2>
-    <form class="contact__form">
-      <label class="contact__label" for="name">お名前</label>
-      <input class="contact__input" type="text" id="username" name="name">
-      <label class="contact__label" for="email">メールアドレス</label>
-      <input type="email" id="email" name="email">
-      <label class="contact__label" for="message">ご用件</label>
-      <textarea class="contact__input" id="message" name="message" rows="4"></textarea>
-      <button class="contact__button" type="submit">送信する</button>
-    </form>
-  </section>
+          <article class="bread-card bread-card--featured">
+            <span class="bread-card__badge">人気</span>
+            <h3 class="bread-card__title">クロワッサン</h3>
+            <p class="bread-card__meta">Name, text, price</p>
+            <p class="bread-card__price">¥220</p>
+          </article>
+
+          <article class="bread-card">
+            <h3 class="bread-card__title">あんぱん</h3>
+            <p class="bread-card__meta">Name, text, price</p>
+            <p class="bread-card__price">¥200</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer voices: 3 columns / who on bottom right -->
+    <section id="customer-voices" class="section" aria-labelledby="voices-title">
+      <div class="section__inner container">
+        <h2 id="voices-title" class="section__title">Customer voices</h2>
+        <div class="voice-grid">
+          <blockquote class="voice-card">
+            <p class="voice-card__text">Voice text</p>
+            <footer class="voice-card__who">— who</footer>
+          </blockquote>
+
+          <blockquote class="voice-card">
+            <p class="voice-card__text">Voice text</p>
+            <footer class="voice-card__who">— who</footer>
+          </blockquote>
+
+          <blockquote class="voice-card">
+            <p class="voice-card__text">Voice text</p>
+            <footer class="voice-card__who">— who</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- News and FAQ side by side; Date on the left -->
+    <section id="news-faq" class="section" aria-labelledby="news-title">
+      <div class="section__inner container news-faq">
+        <div class="news-faq__col">
+          <h2 id="news-title" class="section__title">News</h2>
+          <table class="news-table">
+            <tbody>
+              <tr class="news-table__row">
+                <th scope="row" class="news-table__date"><time datetime="2026-12-01">Date</time></th>
+                <td class="news-table__text">News text</td>
+              </tr>
+              <tr class="news-table__row">
+                <th scope="row" class="news-table__date"><time datetime="2026-11-20">Date</time></th>
+                <td class="news-table__text">News text</td>
+              </tr>
+              <tr class="news-table__row">
+                <th scope="row" class="news-table__date"><time datetime="2026-11-01">Date</time></th>
+                <td class="news-table__text">News text</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="news-faq__col">
+          <h2 id="faq-title" class="section__title">FAQ</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary class="faq-item__question">Question (click to open the answer)</summary>
+              <p class="faq-item__answer">Answer text for ひだまりパン.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">Question</summary>
+              <p class="faq-item__answer">Answer text for ひだまりパン.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">Question</summary>
+              <p class="faq-item__answer">Answer text for ひだまりパン.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form heading -->
+    <section id="form-heading" class="section" aria-labelledby="form-title">
+      <div class="section__inner container">
+        <h2 id="form-title" class="section__title">Form heading</h2>
+        <form class="contact-form" action="#" method="post">
+          <div class="contact-form__field">
+            <label class="contact-form__label" for="name">Name</label>
+            <input class="contact-form__input" id="name" name="name" type="text" />
+          </div>
+
+          <div class="contact-form__field">
+            <label class="contact-form__label" for="email">Email</label>
+            <input class="contact-form__input" id="email" name="email" type="email" />
+          </div>
+
+          <div class="contact-form__field">
+            <label class="contact-form__label" for="dropdown">Dropdown</label>
+            <select class="contact-form__select" id="dropdown" name="dropdown">
+              <option value="">Please select</option>
+              <option value="bread">パンの取り置き</option>
+              <option value="class">パン教室</option>
+              <option value="other">その他</option>
+            </select>
+          </div>
+
+          <div class="contact-form__field">
+            <label class="contact-form__label" for="message">Message</label>
+            <textarea class="contact-form__textarea" id="message" name="message" rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="button button--full">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <footer class="site-footer">
-    <p class="site-footer__hours">営業時間　7:30〜18:00（月曜定休）</p>
-    <a class="site-footer__link" href="">Instagram</a>
-    <p class="site-footer__copy">© 2026 ベーカリー こむぎ</p>
+    <div class="site-footer__inner container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">ひだまりパン</div>
+        <div class="site-footer__meta">
+          <p class="site-footer__line">Address</p>
+          <p class="site-footer__line">Station</p>
+          <p class="site-footer__line">Hours, closed day</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <a href="index.html" class="site-footer__link">Top</a>
+          <a href="about.html" class="site-footer__link">About</a>
+        </nav>
+      </div>
+      <p class="site-footer__copy">© 2026 ひだまりパン</p>
+    </div>
   </footer>
 </body>
 </html>

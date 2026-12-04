@@ -1,240 +1,498 @@
-/* ベーカリー こむぎ */
-* {
+:root {
+  --main: #6b5a2b;
+  --accent: #f2b544;
+  --bg: #fffbef;
+  --surface: #f4ebd6;
+  --surface-soft: #f9f2e2;
+  --surface-strong: #eadcb9;
+  --ink: #2b2115;
+  --muted: #5c4d3c;
+  --line: #d8c8a8;
+  --white: #ffffff;
+  --black: #1e1710;
+  --grey: #8b7e6b;
+  --current: #6b5a2b;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
   margin: 0;
-  font-family: sans-serif;
-  color: #3a2a1f;
-  background: #fffaf3;
-  line-height: 1.7;
+  font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--bg);
 }
 
-/* ===== ヘッダー ===== */
+.container {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.container--narrow {
+  max-width: 680px;
+}
+
+/* Header & Navigation */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--surface-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header__inner {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 12px 24px;
-  background: #fff;
-  border-bottom: 1px solid #eadfce;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  flex-wrap: wrap;
 }
 
-.site-header__logo {
-  height: 40px;
-}
-
-.site-header__nav {
-  display: flex;
-  gap: 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-header__link {
-  color: #3a2a1f;
+.site-header__brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--main);
   text-decoration: none;
 }
 
-/* ===== メインビジュアル ===== */
-.hero {
-  width: 1100px;
-  max-width:1100px;
-  margin: 0 auto;
-  padding: 64px 24px;
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.site-nav__link {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.site-nav__link--current {
+  color: var(--current);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.site-nav__cta {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background-color: var(--main);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Main & Sections */
+.page__main {
+  display: block;
+}
+
+.section {
+  padding-top: 36px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section__title {
+  margin-top: 0;
+  margin-bottom: 20px;
   text-align: center;
+  font-size: 1.25rem;
+  color: var(--main);
+}
+
+/* Hero (Top): 2 columns, text left, colour box right */
+.hero {
+  padding-top: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  align-items: center;
+}
+
+.hero__content {
+  text-align: left;
 }
 
 .hero__title {
-  margin: 0 0 12px;
-  font-size: 32px;
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 2rem;
+  line-height: 1.3;
+  color: var(--main);
 }
 
 .hero__text {
-  margin: 0 0 24px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--muted);
 }
 
-.hero__button {
-  display: inline-block;
-  padding: 10px 28px;
-  border-radius: 999px;
-  background: #3a2a1f;
-  color: #fff;
-  text-decoration: none;
-}
-
-/* ===== 見出し ===== */
-.section-title {
-  margin: 0 0 24px;
-  font-size: 24px;
-  text-align: center;
-}
-
-/* ===== お知らせ ===== */
-.news {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 40px 16px;
-}
-
-.newsList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.newsList-item {
-  display: flex;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px dashed #d8c7ae;
-}
-
-.date {
-  color: #8a7560;
-  font-size: 14px;
-}
-
-/* ===== 商品 ===== */
-.products {
-  padding: 40px 16px;
-  background: #fff;
-}
-
-.products__list {
-  display: flex;
-  gap: 24px;
-  max-width: 960px;
-  margin: 0 auto;
-}
-
-.product-card {
-  flex: 1;
-  padding: 16px;
-  border: 1px solid #eadfce;
-  border-radius: 12px;
-  text-align: center;
-}
-
-.product-card__image {
-  width: 100%;
+.hero__box {
+  min-height: 200px;
   border-radius: 8px;
+  background-color: var(--surface-strong);
 }
 
-.product-card__name {
-  margin: 12px 0 4px;
-  font-size: 18px;
-}
-
-.product-card__price {
-  margin: 0 0 12px;
-  font-weight: bold;
-}
-
-.product-card__button {
+.button {
   display: inline-block;
-  padding: 8px 24px;
+  padding: 10px 20px;
+  border: 0;
   border-radius: 6px;
-  background: #c8553d;
-  color: #fff;
+  background-color: var(--main);
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.product-card__button:hover {
-  background: #a63f2c;
+.button--full {
+  width: 100%;
+  text-align: center;
 }
 
-/* ===== アクセス ===== */
-.access {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 40px 16px;
+/* Card heading: 3 columns, wraps when narrow, badge on top-left */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
 }
 
-.access__table {
+.bread-card {
+  position: relative;
+  padding: 18px;
+  border-radius: 8px;
+  background-color: var(--surface);
+}
+
+.bread-card--featured {
+  border: 2px solid var(--accent);
+}
+
+.bread-card__badge {
+  position: absolute;
+  top: -11px;
+  left: 12px;
+  padding: 2px 10px;
+  border-radius: 4px;
+  background-color: var(--accent);
+  color: var(--black);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.bread-card__title {
+  margin-top: 6px;
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+.bread-card__meta {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.bread-card__price {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-weight: 700;
+  color: var(--main);
+}
+
+/* Customer voices: 3 columns, who on bottom right */
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.voice-card {
+  margin: 0;
+  padding: 18px;
+  border-radius: 8px;
+  background-color: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 130px;
+}
+
+.voice-card__text {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.voice-card__who {
+  align-self: flex-end;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* News and FAQ side by side */
+.news-faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+.news-table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.access__table th,
-.access__table td {
-  padding: 12px;
-  border-bottom: 1px solid #eadfce;
+.news-table__date,
+.news-table__text {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
   text-align: left;
 }
 
-.access__table th {
-  width: 30%;
-  color: #8a7560;
+.news-table__date {
+  width: 100px;
+  font-weight: 600;
+  color: var(--main);
+  white-space: nowrap;
 }
 
-/* ===== お問い合わせ ===== */
-.contact {
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: var(--surface);
+}
+
+.faq-item__question {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-item__answer {
+  margin-top: 8px;
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+/* Contact Form */
+.contact-form {
   max-width: 560px;
-  margin: 0 auto;
-  padding: 40px 16px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.contact__form {
+.contact-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-form__label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.contact-form__input,
+.contact-form__select,
+.contact-form__textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--grey);
+  border-radius: 6px;
+  background-color: var(--white);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+/* About Page: Page-name band (left-aligned) */
+.page-band {
+  padding-top: 28px;
+  padding-bottom: 28px;
+  background-color: var(--surface-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-band__inner {
+  text-align: left;
+}
+
+.page-band__title {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 1.75rem;
+  color: var(--main);
+}
+
+.page-band__intro {
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+/* Price & Access Tables */
+.price-table,
+.access-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.price-table__item,
+.price-table__price,
+.access-table__label,
+.access-table__value {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.price-table__item,
+.access-table__label {
+  text-align: left;
+  font-weight: 600;
+}
+
+.price-table__price {
+  text-align: right;
+  font-weight: 700;
+  color: var(--main);
+}
+
+.access-table__value {
+  text-align: left;
+}
+
+/* Staff: 2 columns / circle on the left (colour only, no image) */
+.staff-grid {
   display: grid;
-  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
 }
 
-.contact__label {
-  font-weight: bold;
+.staff-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--surface);
 }
 
-.contact__input {
-  padding: 10px;
-  border: 1px solid #d8c7ae;
-  border-radius: 6px;
-  font: inherit;
+.staff-card__avatar {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--main);
 }
 
-.contact__input:focus {
-  outline: 3px solid #c8553d;
+.staff-card__avatar--accent {
+  background-color: var(--accent);
 }
 
-.contact__button {
-  margin-top: 12px;
-  padding: 10px;
-  border: none;
-  border-radius: 6px;
-  background: #3a2a1f;
-  color: #fff;
-  font: inherit;
+.staff-card__body {
+  flex: 1 1 180px;
 }
 
-/* ===== フッター ===== */
+.staff-card__name {
+  margin-top: 0;
+  margin-bottom: 2px;
+  font-size: 1.05rem;
+}
+
+.staff-card__role {
+  margin-top: 0;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.staff-card__comment {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 0.92rem;
+}
+
+/* Footer: 3 columns + © centred at the bottom */
 .site-footer {
-  padding: 32px 16px;
-  background: #3a2a1f;
-  color: #eadfce;
-  text-align: center;
+  padding-top: 28px;
+  padding-bottom: 20px;
+  background-color: var(--surface-soft);
+  border-top: 1px solid var(--line);
 }
 
-.site-footer__hours {
-  margin: 0 0 8px;
+.site-footer__top {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.site-footer__brand {
+  font-weight: 700;
+  color: var(--main);
+}
+
+.site-footer__line {
+  margin-top: 0;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .site-footer__link {
-  color: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9rem;
 }
 
 .site-footer__copy {
-  margin: 16px 0 0;
-  font-size: 12px;
-}
-
-@media (max-width: 600px) {
-  .site-header {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .products__list {
-    flex-direction: column;
-  }
+  margin-top: 0;
+  margin-bottom: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
 }

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>お店について — ひだまりパン</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page">
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a href="index.html" class="site-header__brand">ひだまりパン</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="site-nav__link">Top</a>
+        <a href="index.html#card-heading" class="site-nav__link">Card heading</a>
+        <a href="about.html" class="site-nav__link site-nav__link--current">About</a>
+        <a href="index.html#form-heading" class="site-nav__cta">Booking etc.</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page__main">
+    <!-- Page-name band (left-aligned) -->
+    <section class="page-band" aria-labelledby="about-heading">
+      <div class="page-band__inner container">
+        <h1 id="about-heading" class="page-band__title">About</h1>
+        <p class="page-band__intro">Intro text</p>
+      </div>
+    </section>
+
+    <!-- Price heading: table / prices right-aligned -->
+    <section class="section" aria-labelledby="price-heading">
+      <div class="section__inner container container--narrow">
+        <h2 id="price-heading" class="section__title">Price heading</h2>
+        <table class="price-table">
+          <tbody>
+            <tr class="price-table__row">
+              <th scope="row" class="price-table__item">体験レッスン</th>
+              <td class="price-table__price">¥2,500</td>
+            </tr>
+            <tr class="price-table__row">
+              <th scope="row" class="price-table__item">基本コース（1回）</th>
+              <td class="price-table__price">¥3,200</td>
+            </tr>
+            <tr class="price-table__row">
+              <th scope="row" class="price-table__item">マンスリー（月4回）</th>
+              <td class="price-table__price">¥6,800</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Staff: 2 columns / circle on the left (colour only, no image) -->
+    <section class="section" aria-labelledby="staff-heading">
+      <div class="section__inner container">
+        <h2 id="staff-heading" class="section__title">Staff</h2>
+        <div class="staff-grid">
+          <article class="staff-card">
+            <span class="staff-card__avatar" aria-hidden="true"></span>
+            <div class="staff-card__body">
+              <h3 class="staff-card__name">Name</h3>
+              <p class="staff-card__role">Role</p>
+              <p class="staff-card__comment">Comment</p>
+            </div>
+          </article>
+
+          <article class="staff-card">
+            <span class="staff-card__avatar staff-card__avatar--accent" aria-hidden="true"></span>
+            <div class="staff-card__body">
+              <h3 class="staff-card__name">Name</h3>
+              <p class="staff-card__role">Role</p>
+              <p class="staff-card__comment">Comment</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Access: table -->
+    <section class="section" aria-labelledby="access-heading">
+      <div class="section__inner container container--narrow">
+        <h2 id="access-heading" class="section__title">Access</h2>
+        <table class="access-table">
+          <tbody>
+            <tr class="access-table__row">
+              <th scope="row" class="access-table__label">Address</th>
+              <td class="access-table__value">...</td>
+            </tr>
+            <tr class="access-table__row">
+              <th scope="row" class="access-table__label">Station</th>
+              <td class="access-table__value">...</td>
+            </tr>
+            <tr class="access-table__row">
+              <th scope="row" class="access-table__label">Hours</th>
+              <td class="access-table__value">...</td>
+            </tr>
+            <tr class="access-table__row">
+              <th scope="row" class="access-table__label">Closed</th>
+              <td class="access-table__value">...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">ひだまりパン</div>
+        <div class="site-footer__meta">
+          <p class="site-footer__line">Address</p>
+          <p class="site-footer__line">Station</p>
+          <p class="site-footer__line">Hours, closed day</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <a href="index.html" class="site-footer__link">Top</a>
+          <a href="about.html" class="site-footer__link">About</a>
+        </nav>
+      </div>
+      <p class="site-footer__copy">© 2026 ひだまりパン</p>
+    </div>
+  </footer>
+</body>
+</html>
