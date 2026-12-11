@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>トップ | 店名</title>
+  <link rel="stylesheet" href="style-final.css" />
+</head>
+<body class="page">
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a href="index.html" class="site-header__brand">店名</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="site-nav__link site-nav__link--current">トップ</a>
+        <a href="#card-heading" class="site-nav__link">カードの見出し</a>
+        <a href="about.html" class="site-nav__link">お店について</a>
+        <a href="#form-heading" class="site-nav__cta">予約など</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page__main">
+    <!-- Hero: 2 columns, text left (left-aligned), colour box right -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner container">
+        <div class="hero__content">
+          <h1 id="hero-title" class="hero__title">キャッチコピー</h1>
+          <p class="hero__text">説明文 説明文 説明文 説明文 説明文 説明文</p>
+          <a href="#form-heading" class="button">ボタン</a>
+        </div>
+        <div class="hero__box" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Card heading: 3 columns, wraps when narrow, badge on クロワッサン per latest email -->
+    <section id="card-heading" class="section card-section" aria-labelledby="card-heading-title">
+      <div class="section__inner container">
+        <h2 id="card-heading-title" class="section__title">カードの見出し</h2>
+        <div class="card-grid">
+          <article class="bread-card bread-card--featured">
+            <span class="bread-card__badge">人気</span>
+            <h3 class="bread-card__title">名前・説明・値段</h3>
+          </article>
+
+          <article class="bread-card">
+            <h3 class="bread-card__title">名前・説明・値段</h3>
+          </article>
+
+          <article class="bread-card">
+            <h3 class="bread-card__title">名前・説明・値段</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer voices: 3 columns / who on bottom right -->
+    <section id="customer-voices" class="section" aria-labelledby="voices-title">
+      <div class="section__inner container">
+        <h2 id="voices-title" class="section__title">お客様の声</h2>
+        <div class="voice-grid">
+          <blockquote class="voice-card">
+            <p class="voice-card__text">声の文章</p>
+            <footer class="voice-card__who">— 30代・会社員</footer>
+          </blockquote>
+
+          <blockquote class="voice-card">
+            <p class="voice-card__text">声の文章</p>
+            <footer class="voice-card__who">— だれかの声</footer>
+          </blockquote>
+
+          <blockquote class="voice-card">
+            <p class="voice-card__text">声の文章</p>
+            <footer class="voice-card__who">— だれかの声</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- News and FAQ side by side; Date on the left -->
+    <section id="news-faq" class="section" aria-labelledby="news-title">
+      <div class="section__inner container news-faq">
+        <div class="news-faq__col">
+          <h2 id="news-title" class="section__title">お知らせ</h2>
+          <table class="news-table">
+            <tbody>
+              <tr class="news-table__row">
+                <th scope="row" class="news-table__date"><time datetime="2026-12-01">日付</time></th>
+                <td class="news-table__text">お知らせの文</td>
+              </tr>
+              <tr class="news-table__row">
+                <th scope="row" class="news-table__date"><time datetime="2026-11-20">日付</time></th>
+                <td class="news-table__text">お知らせの文</td>
+              </tr>
+              <tr class="news-table__row">
+                <th scope="row" class="news-table__date"><time datetime="2026-11-01">日付</time></th>
+                <td class="news-table__text">お知らせの文</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="news-faq__col">
+          <h2 id="faq-title" class="section__title">よくある質問</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary class="faq-item__question">質問（押すと答えが開く）</summary>
+              <p class="faq-item__answer">回答文をここに入力してください。</p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">質問</summary>
+              <p class="faq-item__answer">回答文をここに入力してください。</p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">質問</summary>
+              <p class="faq-item__answer">回答文をここに入力してください。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form heading -->
+    <section id="form-heading" class="section" aria-labelledby="form-title">
+      <div class="section__inner container">
+        <h2 id="form-title" class="section__title">お問い合わせの見出し</h2>
+        <form class="contact-form" action="#" method="post">
+          <div class="contact-form__field">
+            <label class="contact-form__label" for="name">お名前</label>
+            <input class="contact-form__input" id="name" name="name" type="text" />
+          </div>
+
+          <div class="contact-form__field">
+            <label class="contact-form__label" for="email">メールアドレス</label>
+            <input class="contact-form__input" id="email" name="email" type="email" />
+          </div>
+
+          <div class="contact-form__field">
+            <label class="contact-form__label" for="subject">題名</label>
+            <input class="contact-form__input" id="subject" name="subject" type="text" />
+          </div>
+
+          <div class="contact-form__field">
+            <label class="contact-form__label" for="message">メッセージ</label>
+            <textarea class="contact-form__textarea" id="message" name="message" rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="button button--full">送信する</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">店名</div>
+        <div class="site-footer__meta">
+          <p class="site-footer__line">住所</p>
+          <p class="site-footer__line">最寄り駅</p>
+          <p class="site-footer__line">営業時間・定休日</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <a href="index.html" class="site-footer__link">トップ</a>
+          <a href="about.html" class="site-footer__link">お店について</a>
+        </nav>
+      </div>
+      <p class="site-footer__copy">© 2026 店名</p>
+    </div>
+  </footer>
+</body>
+</html>
